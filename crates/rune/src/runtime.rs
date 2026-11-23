@@ -220,6 +220,7 @@ pub use cx::{Cx, Env, Waker, commit_generation};
 pub(crate) use cx::CxCore;
 pub(crate) use cx::caret_of;
 use cx::COMMITS;
+pub use element_source::ElementSource;
 pub use elements::{ElementInfo, MatchedHandover, Pose, ResolvedTextStyle};
 pub use panic_recovery::{PanicPhase, PanicReport};
 pub use pick::{Pick, Picked};

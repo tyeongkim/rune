@@ -72,6 +72,8 @@ fn stub_node(id: u64) -> Node {
         epoch: 0,
         #[cfg(debug_assertions)]
         key_source: None,
+        #[cfg(debug_assertions)]
+        built_source: None,
     }
 }
 
