@@ -69,6 +69,8 @@ fn stub_node(id: u64) -> Node {
         collapsing: false,
         moved_stub: true,
         epoch: 0,
+        #[cfg(debug_assertions)]
+        key_source: None,
     }
 }
 
