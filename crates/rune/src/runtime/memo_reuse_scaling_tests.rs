@@ -70,6 +70,8 @@ fn stub_node(id: u64) -> Node {
         moved_stub: true,
         text_epoch: 0,
         epoch: 0,
+        #[cfg(debug_assertions)]
+        key_source: None,
     }
 }
 
