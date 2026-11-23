@@ -834,6 +834,8 @@ fn flatten_node<E: FlattenEl>(mut el: E, at: Place, t: &mut FlattenTarget<'_, '_
     } else {
         0
     };
+    #[cfg(debug_assertions)]
+    let key_source = el_r.key_source;
     let (key, mut handlers, mut text, vis, cold, style, children) = el.finish(s);
     if selection_off { crate::el::apply_selection_off(&mut text, &mut handlers); }
     let extra_children = if let Some(bind) = on_path {
@@ -876,6 +878,8 @@ fn flatten_node<E: FlattenEl>(mut el: E, at: Place, t: &mut FlattenTarget<'_, '_
         collapsing: false,
         moved_stub: false,
         epoch: crate::runtime::paint_keep::next_epoch(),
+        #[cfg(debug_assertions)]
+        key_source,
     });
     if t.nodes[me].focus.caret_browsing
         && !t.nodes[me].focus.opt_out
